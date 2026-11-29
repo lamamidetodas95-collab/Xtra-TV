@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/data/models/github_release.dart';
-import 'package:skystream/core/services/update_service.dart';
+import 'package:xtratv/core/data/models/github_release.dart';
+import 'package:xtratv/core/services/update_service.dart';
 
 GithubAsset _asset(String name) => GithubAsset(
   name: name,

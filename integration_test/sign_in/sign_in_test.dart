@@ -23,9 +23,9 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/config/sync_config.dart';
-import 'package:skystream/features/tracking/sign_in/sign_in_runner.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:xtratv/core/config/sync_config.dart';
+import 'package:xtratv/features/tracking/sign_in/sign_in_runner.dart';
+import 'package:xtratv/l10n/generated/app_localizations.dart';
 
 const _live = bool.fromEnvironment('SIGN_IN_E2E');
 

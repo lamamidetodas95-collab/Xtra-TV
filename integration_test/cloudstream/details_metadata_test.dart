@@ -19,11 +19,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_provider.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/router/app_router.dart';
-import 'package:skystream/features/details/presentation/widgets/premium_details_widgets.dart';
+import 'package:xtratv/core/cloudstream/cloudstream_provider.dart';
+import 'package:xtratv/core/domain/entity/multimedia_item.dart';
+import 'package:xtratv/core/extensions/extension_manager.dart';
+import 'package:xtratv/core/router/app_router.dart';
+import 'package:xtratv/features/details/presentation/widgets/premium_details_widgets.dart';
 
 import 'support.dart';
 import 'test_extension.dart';

@@ -5,16 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/providers/device_info_provider.dart';
-import 'package:skystream/features/player/presentation/vlc/panel/player_panel.dart'
+import 'package:xtratv/core/providers/device_info_provider.dart';
+import 'package:xtratv/features/player/presentation/vlc/panel/player_panel.dart'
     show PlayerPanelTab;
-import 'package:skystream/features/player/presentation/vlc/resume_hint.dart';
-import 'package:skystream/features/player/presentation/vlc/vlc_player_controls.dart';
-import 'package:skystream/features/player/presentation/vlc/chrome_visibility_controller.dart';
-import 'package:skystream/features/player/presentation/system_volume.dart';
-import 'package:skystream/features/settings/presentation/player_settings_provider.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
-import 'package:skystream/shared/focus/app_focus.dart';
+import 'package:xtratv/features/player/presentation/vlc/resume_hint.dart';
+import 'package:xtratv/features/player/presentation/vlc/vlc_player_controls.dart';
+import 'package:xtratv/features/player/presentation/vlc/chrome_visibility_controller.dart';
+import 'package:xtratv/features/player/presentation/system_volume.dart';
+import 'package:xtratv/features/settings/presentation/player_settings_provider.dart';
+import 'package:xtratv/l10n/generated/app_localizations.dart';
+import 'package:xtratv/shared/focus/app_focus.dart';
 import 'package:vlc_player/vlc_player.dart';
 
 import 'fake_vlc_engine.dart';

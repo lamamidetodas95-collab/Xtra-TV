@@ -10,9 +10,9 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_repository.dart';
-import 'package:skystream/features/cloudstream/presentation/cloudstream_badge.dart';
-import 'package:skystream/shared/widgets/custom_widgets.dart';
+import 'package:xtratv/core/cloudstream/cloudstream_repository.dart';
+import 'package:xtratv/features/cloudstream/presentation/cloudstream_badge.dart';
+import 'package:xtratv/shared/widgets/custom_widgets.dart';
 
 import 'support.dart';
 

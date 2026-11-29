@@ -29,12 +29,12 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/features/player/presentation/vlc/panel/player_panel.dart'
+import 'package:xtratv/core/domain/entity/multimedia_item.dart';
+import 'package:xtratv/features/player/presentation/vlc/panel/player_panel.dart'
     show PlayerPanel;
-import 'package:skystream/features/player/presentation/vlc/panel/player_panel_row.dart';
-import 'package:skystream/features/settings/presentation/player_settings_provider.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:xtratv/features/player/presentation/vlc/panel/player_panel_row.dart';
+import 'package:xtratv/features/settings/presentation/player_settings_provider.dart';
+import 'package:xtratv/l10n/generated/app_localizations.dart';
 
 import 'fake_vlc_engine.dart';
 import 'vlc_screen_harness.dart';

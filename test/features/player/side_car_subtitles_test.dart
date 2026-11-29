@@ -13,11 +13,11 @@ library;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/features/player/domain/side_car_subtitles.dart';
-import 'package:skystream/features/player/presentation/vlc/panel/player_panel.dart';
-import 'package:skystream/features/player/presentation/vlc/panel/player_panel_row.dart';
-import 'package:skystream/features/player/presentation/vlc/panel/player_tracks_tab.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:xtratv/features/player/domain/side_car_subtitles.dart';
+import 'package:xtratv/features/player/presentation/vlc/panel/player_panel.dart';
+import 'package:xtratv/features/player/presentation/vlc/panel/player_panel_row.dart';
+import 'package:xtratv/features/player/presentation/vlc/panel/player_tracks_tab.dart';
+import 'package:xtratv/l10n/generated/app_localizations.dart';
 import 'package:vlc_player/vlc_player.dart';
 
 import 'fake_vlc_engine.dart';

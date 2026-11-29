@@ -4,15 +4,15 @@ import 'package:challenge_browser/challenge_browser.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart' hide Step;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
-import 'package:skystream/core/network/clearance/clearance_solver.dart';
-import 'package:skystream/core/network/clearance/clearance_store.dart';
-import 'package:skystream/core/network/clearance/site_checks.dart';
-import 'package:skystream/core/network/clearance/site_keys.dart';
-import 'package:skystream/features/search/presentation/widgets/check_section.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:xtratv/core/domain/entity/multimedia_item.dart';
+import 'package:xtratv/core/extensions/base_provider.dart';
+import 'package:xtratv/core/network/clearance/clearance.dart';
+import 'package:xtratv/core/network/clearance/clearance_solver.dart';
+import 'package:xtratv/core/network/clearance/clearance_store.dart';
+import 'package:xtratv/core/network/clearance/site_checks.dart';
+import 'package:xtratv/core/network/clearance/site_keys.dart';
+import 'package:xtratv/features/search/presentation/widgets/check_section.dart';
+import 'package:xtratv/l10n/generated/app_localizations.dart';
 
 import '../../core/network/clearance/fakes.dart';
 
