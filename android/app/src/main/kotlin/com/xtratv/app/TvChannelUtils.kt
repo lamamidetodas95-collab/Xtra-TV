@@ -1,4 +1,4 @@
-package dev.akash.skystream
+package com.xtratv.app
 
 import android.annotation.SuppressLint
 import android.content.ComponentName
@@ -64,7 +64,7 @@ object TvChannelUtils {
         }
     }
 
-    /** Insert programs into a channel 
+    /** Insert programs into a channel
      * Items are Maps acting as the SearchResponse object
      */
     @SuppressLint("RestrictedApi")
@@ -79,7 +79,7 @@ object TvChannelUtils {
 
                 val nameBase64 = Base64.encodeToString(apiName.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
                 val urlBase64 = Base64.encodeToString(url.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
-                
+
                 // Construct deep link URI that matches the intent filter if we were to open it
                 // using "csshare" scheme as per native app
                 val csshareUri = "$APP_STRING_SHARE:$nameBase64?$urlBase64"
@@ -126,7 +126,7 @@ object TvChannelUtils {
             try {
                 val rowsDeleted = context.contentResolver.delete(uri, null, null)
                 if (rowsDeleted > 0 || true) { // Always remove from list if attempted, to avoid stuck IDs
-                    context.removeProgramId(id) 
+                    context.removeProgramId(id)
                 }
             } catch (e: Exception) {
                 Log.e("ProgramDelete", "Failed to delete program ID: $id", e)

@@ -1,4 +1,4 @@
-package dev.akash.skystream
+package com.xtratv.app
 
 import android.content.Context
 import android.content.res.Resources

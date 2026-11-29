@@ -1,4 +1,4 @@
-package dev.akash.skystream
+package com.xtratv.app
 
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -53,7 +53,7 @@ class MainActivity : com.lagradost.cloudstream3.MainActivity(), FlutterEngineCon
         // A FlutterActivity registers plugins itself; a fragment's host has to.
         GeneratedPluginRegister.registerGeneratedPlugins(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
-        
+
         // Whether a Flutter text field has focus, for the televisions that give
         // a keyboard a session only for a text editor - see TextEditorProxy.
         val textEditing = TextEditingReports(resources) { flutterViewIn(flutterFragment?.view) }
@@ -141,7 +141,7 @@ class MainActivity : com.lagradost.cloudstream3.MainActivity(), FlutterEngineCon
                 }
                 "addPrograms" -> {
                     // Start a background thread or coroutine ideally, but for now simple invocation
-                    // The TvUtils methods do ContentProvider ops which should be background, but strict mode might complain. 
+                    // The TvUtils methods do ContentProvider ops which should be background, but strict mode might complain.
                     // Given this is a demo clone, running on UI thread (MethodChannel default) might cause minor frame drop but is simplest.
                     // Ideally use Thread { ... }.start() if heavy.
                     Thread {
@@ -238,7 +238,7 @@ class MainActivity : com.lagradost.cloudstream3.MainActivity(), FlutterEngineCon
             }
         }
     }
-    
+
     // Action Constants
     //
     // Namespaced, and paired with RECEIVER_NOT_EXPORTED below. The bare
