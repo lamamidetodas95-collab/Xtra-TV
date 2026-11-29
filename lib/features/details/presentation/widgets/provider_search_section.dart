@@ -291,7 +291,7 @@ class _ProviderSearchSectionState extends ConsumerState<ProviderSearchSection> {
                                 borderRadius: BorderRadius.circular(12),
                                 side: BorderSide(
                                   color: Theme.of(context).colorScheme.onSurface
-                                      .withValues(alpha: 0.3),
+                                      .withOpacity(0.3),
                                 ),
                               ),
                               child: Row(
@@ -457,8 +457,8 @@ class _HeaderArrowButton extends StatelessWidget {
         height: 28,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainerHighest.withValues(
-            alpha: 0.4,
+          color: theme.colorScheme.surfaceContainerHighest.withOpacity(
+            0.4,
           ),
           borderRadius: BorderRadius.circular(8),
         ),
