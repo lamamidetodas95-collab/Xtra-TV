@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/router/app_router.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:skystream/core/domain/entity/multimedia_item.dart';
 import 'package:skystream/core/extensions/extension_manager.dart';
 import 'package:skystream/core/utils/image_fallbacks.dart';
@@ -22,12 +21,9 @@ import 'package:skystream/l10n/generated/app_localizations.dart';
 import '../../../search/presentation/widgets/check_section.dart';
 import 'source_section_card.dart';
 
-part 'provider_search_section.g.dart';
-
 // Delegates to the shared searchAllProviders() function — no duplicated
 // fan-out, mapping, or filtering logic.
-@riverpod
-Stream<SearchAggregateState> providerSearch(Ref ref, String query) {
+final providerSearchProvider = StreamProvider.family<SearchAggregateState, String>((ref, query) {
   ref.watch(extensionManagerProvider);
   final manager = ref.read(extensionManagerProvider.notifier);
 
@@ -41,7 +37,7 @@ Stream<SearchAggregateState> providerSearch(Ref ref, String query) {
     filter: SearchFilter.content,
     isCancelled: () => cancelled,
   );
-}
+});
 
 class ProviderSearchSection extends ConsumerStatefulWidget {
   /// Height of the poster cards themselves.
