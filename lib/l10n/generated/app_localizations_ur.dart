@@ -30,6 +30,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get home => 'ہوم';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'تلاش';
 
   @override

@@ -30,6 +30,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get home => 'முகப்பு';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'தேடல்';
 
   @override

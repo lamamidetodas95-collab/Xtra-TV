@@ -30,6 +30,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get home => 'Ana Sayfa';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Ara';
 
   @override

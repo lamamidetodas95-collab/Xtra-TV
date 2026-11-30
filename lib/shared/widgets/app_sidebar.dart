@@ -22,7 +22,7 @@ final isDpadActiveProvider = NotifierProvider<DpadActiveNotifier, bool>(
 );
 
 /// Number of destinations rendered by [AppSidebar].
-const int kSidebarDestinationCount = 5;
+const int kSidebarDestinationCount = 6;
 
 /// Piecewise linear mapping for the container size (distance -150 to 150 maps to 40 to 80 to 40)
 double calculateContainerSize(double distance) {
@@ -136,6 +136,7 @@ class _AppSidebarState extends ConsumerState<AppSidebar> {
     final isDpadMode = ref.watch<bool>(isDpadActiveProvider);
 
     final destinations = [
+      (Icons.tv, Icons.tv, l10n.channels),
       (Icons.home_outlined, Icons.home, l10n.home),
       (Icons.search, Icons.search, l10n.search),
       (Icons.explore_outlined, Icons.explore, l10n.explore),

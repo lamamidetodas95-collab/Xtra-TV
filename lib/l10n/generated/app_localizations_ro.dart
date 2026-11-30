@@ -30,6 +30,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get home => 'Acasă';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Căutare';
 
   @override

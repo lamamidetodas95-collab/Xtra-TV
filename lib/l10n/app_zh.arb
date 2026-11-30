@@ -1,8 +1,9 @@
-{
+﻿{
   "@@locale": "zh",
   "appTitle": "SkyStream",
   "languageName": "简体中文",
   "home": "首页",
+  "channels": "Channels",
   "search": "搜索",
   "explore": "探索",
   "library": "媒体库",

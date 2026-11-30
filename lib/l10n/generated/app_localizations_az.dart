@@ -30,6 +30,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get home => 'Əsas səhifə';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Axtarış';
 
   @override

@@ -30,6 +30,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get home => '首页';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => '搜索';
 
   @override

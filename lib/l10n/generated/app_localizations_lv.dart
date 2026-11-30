@@ -30,6 +30,9 @@ class AppLocalizationsLv extends AppLocalizations {
   String get home => 'Sākums';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Meklēt';
 
   @override

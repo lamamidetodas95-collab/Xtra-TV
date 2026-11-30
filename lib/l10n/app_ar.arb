@@ -1,8 +1,9 @@
-{
+﻿{
   "@@locale": "ar",
   "appTitle": "SkyStream",
   "languageName": "العربية",
   "home": "الرئيسية",
+  "channels": "Channels",
   "search": "بحث",
   "explore": "استكشاف",
   "library": "المكتبة",

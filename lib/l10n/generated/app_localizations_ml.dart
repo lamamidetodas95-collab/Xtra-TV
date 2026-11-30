@@ -30,6 +30,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String get home => 'ഹോം';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'തിരയുക';
 
   @override

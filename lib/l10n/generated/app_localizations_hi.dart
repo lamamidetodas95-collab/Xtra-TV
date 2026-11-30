@@ -30,6 +30,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get home => 'होम';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'खोजें';
 
   @override

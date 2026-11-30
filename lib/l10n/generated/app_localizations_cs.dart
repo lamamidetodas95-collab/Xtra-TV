@@ -30,6 +30,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get home => 'Domů';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Hledat';
 
   @override

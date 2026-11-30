@@ -163,16 +163,18 @@ class _AppScaffoldState extends ConsumerState<AppScaffold> {
 
   int _getRouteIndex(String route) {
     switch (route) {
-      case '/home':
+      case '/channels':
         return 0;
-      case '/search':
+      case '/home':
         return 1;
-      case '/explore':
+      case '/search':
         return 2;
-      case '/library':
+      case '/explore':
         return 3;
-      case '/settings':
+      case '/library':
         return 4;
+      case '/settings':
+        return 5;
       default:
         return 0;
     }

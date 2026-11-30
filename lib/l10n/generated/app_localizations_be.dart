@@ -30,6 +30,9 @@ class AppLocalizationsBe extends AppLocalizations {
   String get home => 'Галоўная';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Пошук';
 
   @override

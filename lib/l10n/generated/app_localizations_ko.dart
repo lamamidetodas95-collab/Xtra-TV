@@ -30,6 +30,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get home => '홈';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => '검색';
 
   @override

@@ -1,4 +1,4 @@
-{
+﻿{
   "@@locale": "hi",
   "appTitle": "SkyStream",
   "languageName": "हिन्दी",
@@ -6,6 +6,7 @@
   "addonHealthWorking": "चालू है · {ms} मि.से.",
   "addonHealthUnavailable": "अनुपलब्ध",
   "home": "होम",
+  "channels": "Channels",
   "search": "खोजें",
   "explore": "अन्वेषण करें",
   "library": "लाइब्रेरी",

@@ -30,6 +30,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get home => 'Início';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Procurar';
 
   @override
@@ -2439,6 +2442,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get home => 'Início';
+
+  @override
+  String get channels => 'Channels';
 
   @override
   String get search => 'Pesquisar';

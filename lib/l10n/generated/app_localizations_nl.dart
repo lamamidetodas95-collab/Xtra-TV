@@ -30,6 +30,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get home => 'Home';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Zoeken';
 
   @override

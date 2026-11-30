@@ -30,6 +30,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get home => 'الرئيسية';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'بحث';
 
   @override

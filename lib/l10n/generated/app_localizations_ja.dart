@@ -30,6 +30,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get home => 'ホーム';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => '検索';
 
   @override

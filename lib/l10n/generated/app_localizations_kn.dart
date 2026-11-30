@@ -30,6 +30,9 @@ class AppLocalizationsKn extends AppLocalizations {
   String get home => 'ಮುಖಪುಟ';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'ಹುಡುಕಿ';
 
   @override

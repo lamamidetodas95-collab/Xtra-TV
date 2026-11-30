@@ -1,8 +1,9 @@
-{
+﻿{
   "@@locale": "ko",
   "appTitle": "SkyStream",
   "languageName": "한국어",
   "home": "홈",
+  "channels": "Channels",
   "search": "검색",
   "explore": "탐색",
   "library": "라이브러리",

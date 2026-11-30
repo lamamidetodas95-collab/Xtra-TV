@@ -30,6 +30,9 @@ class AppLocalizationsPa extends AppLocalizations {
   String get home => 'ਹੋਮ';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'ਖੋਜ';
 
   @override

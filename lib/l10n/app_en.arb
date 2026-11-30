@@ -21,6 +21,7 @@
     "description": "Manage tab, Stremio add-ons: the add-on did not answer its manifest ping (offline, moved, or wrong URL)."
   },
   "home": "Home",
+  "channels": "Channels",
   "search": "Search",
   "explore": "Explore",
   "exploreAnime": "Explore Anime",

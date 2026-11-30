@@ -30,6 +30,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get home => 'Начало';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Търсене';
 
   @override

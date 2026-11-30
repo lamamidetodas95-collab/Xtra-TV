@@ -1,8 +1,9 @@
-{
+﻿{
   "@@locale": "ru",
   "appTitle": "SkyStream",
   "languageName": "Русский",
   "home": "Главная",
+  "channels": "Channels",
   "search": "Поиск",
   "explore": "Обзор",
   "library": "Библиотека",

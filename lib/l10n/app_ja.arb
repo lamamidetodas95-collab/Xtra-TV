@@ -1,8 +1,9 @@
-{
+﻿{
   "@@locale": "ja",
   "appTitle": "SkyStream",
   "languageName": "日本語",
   "home": "ホーム",
+  "channels": "Channels",
   "search": "検索",
   "explore": "探索",
   "library": "ライブラリ",

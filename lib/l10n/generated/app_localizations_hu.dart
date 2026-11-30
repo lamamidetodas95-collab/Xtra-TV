@@ -30,6 +30,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get home => 'Kezdőlap';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Keresés';
 
   @override

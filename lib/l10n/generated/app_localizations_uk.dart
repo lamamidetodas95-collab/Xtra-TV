@@ -30,6 +30,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get home => 'Головна';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Пошук';
 
   @override

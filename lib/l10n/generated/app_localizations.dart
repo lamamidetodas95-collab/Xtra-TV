@@ -213,6 +213,12 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get home;
 
+  /// No description provided for @channels.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels'**
+  String get channels;
+
   /// No description provided for @search.
   ///
   /// In en, this message translates to:

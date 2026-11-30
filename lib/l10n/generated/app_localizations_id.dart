@@ -30,6 +30,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get home => 'Beranda';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Cari';
 
   @override

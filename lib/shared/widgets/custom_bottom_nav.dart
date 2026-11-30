@@ -28,6 +28,11 @@ class CustomBottomNavBar extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     final destinations = <_BottomNavDestination>[
       _BottomNavDestination(
+        icon: Icons.tv_outlined,
+        selectedIcon: Icons.tv,
+        label: localizations.channels,
+      ),
+      _BottomNavDestination(
         icon: Icons.home_outlined,
         selectedIcon: Icons.home,
         label: localizations.home,

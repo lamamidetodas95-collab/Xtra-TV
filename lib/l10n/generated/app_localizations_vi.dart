@@ -30,6 +30,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get home => 'Trang chủ';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Tìm kiếm';
 
   @override

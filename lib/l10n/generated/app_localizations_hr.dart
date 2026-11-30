@@ -30,6 +30,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get home => 'Početna';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Pretraživanje';
 
   @override

@@ -30,6 +30,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get home => 'Αρχική';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Αναζήτηση';
 
   @override

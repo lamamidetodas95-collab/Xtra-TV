@@ -8,6 +8,7 @@ import 'package:xtratv/features/search/presentation/search_screen.dart';
 import '../../features/explore/presentation/explore_screen.dart';
 import 'package:xtratv/features/library/presentation/library_screen.dart';
 import 'package:xtratv/features/addons/presentation/addons_screen.dart';
+import 'package:xtratv/features/channels/presentation/channels_screen.dart';
 import 'package:xtratv/features/addons/presentation/addon_detail_screen.dart';
 import 'package:xtratv/features/addons/presentation/addon_catalog_screen.dart';
 import 'package:xtratv/features/settings/presentation/settings_screen.dart';
@@ -34,6 +35,9 @@ part 'app_router.g.dart';
 
 @TypedStatefulShellRoute<AppShellRouteData>(
   branches: [
+    TypedStatefulShellBranch<ChannelsBranchData>(
+      routes: [TypedGoRoute<ChannelsRoute>(path: '/channels')],
+    ),
     TypedStatefulShellBranch<HomeBranchData>(
       routes: [TypedGoRoute<HomeRoute>(path: '/home')],
     ),
@@ -75,6 +79,16 @@ class AppShellRouteData extends StatefulShellRouteData {
   ) {
     return AppScaffold(navigationShell: navigationShell);
   }
+}
+
+class ChannelsBranchData extends StatefulShellBranchData {
+  const ChannelsBranchData();
+}
+
+class ChannelsRoute extends GoRouteData with $ChannelsRoute {
+  const ChannelsRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const ChannelsScreen();
 }
 
 class HomeBranchData extends StatefulShellBranchData {
@@ -498,6 +512,7 @@ final rootNavigatorKey = GlobalKey<NavigatorState>();
 /// preference saved by an older build has to be migrated instead of handing
 /// GoRouter an unknown initial location.
 const List<String> kShellBranchRoutes = [
+  '/channels',
   '/home',
   '/search',
   '/explore',
@@ -508,7 +523,7 @@ const List<String> kShellBranchRoutes = [
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
   final saved = ref.read(settingsRepositoryProvider).getDefaultHomeScreen();
-  final initial = kShellBranchRoutes.contains(saved) ? saved : '/home';
+  final initial = kShellBranchRoutes.contains(saved) ? saved : '/channels';
 
   return GoRouter(
     initialLocation: initial,

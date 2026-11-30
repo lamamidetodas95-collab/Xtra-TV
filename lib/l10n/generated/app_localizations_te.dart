@@ -30,6 +30,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get home => 'హోమ్';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'శోధన';
 
   @override

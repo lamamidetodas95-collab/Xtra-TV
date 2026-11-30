@@ -30,6 +30,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get home => 'Startseite';
 
   @override
+  String get channels => 'Channels';
+
+  @override
   String get search => 'Suche';
 
   @override
