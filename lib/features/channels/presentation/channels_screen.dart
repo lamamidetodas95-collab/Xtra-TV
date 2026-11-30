@@ -1,19 +1,41 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:xtratv/l10n/generated/app_localizations.dart';
+import '../../../core/cloudstream/cloudstream_repository.dart';
+import '../../../core/cloudstream/cloudstream_models.dart';
+import '../../../shared/widgets/loading_indicator.dart';
 
-class ChannelsScreen extends ConsumerStatefulWidget {
+class ChannelsScreen extends ConsumerWidget {
   const ChannelsScreen({super.key});
 
   @override
-  ConsumerState<ChannelsScreen> createState() => _ChannelsScreenState();
-}
-
-class _ChannelsScreenState extends ConsumerState<ChannelsScreen> {
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final cloudStreamState = ref.watch(cloudStreamRepositoryProvider);
+
+    // Filter only Live/IPTV providers from installed plugins
+    final livePlugins = cloudStreamState.installed.where((plugin) {
+      return plugin.providers.any((provider) =>
+        provider.types.any((type) =>
+          type.toLowerCase() == 'live' ||
+          type.toLowerCase() == 'iptv'
+        )
+      );
+    }).toList();
+
+    // Extract all Live providers with their plugin info
+    final liveProviders = <({CsInstalledPlugin plugin, CsProviderInfo provider})>[];
+    for (final plugin in livePlugins) {
+      for (final provider in plugin.providers) {
+        if (provider.types.any((type) =>
+          type.toLowerCase() == 'live' ||
+          type.toLowerCase() == 'iptv'
+        )) {
+          liveProviders.add((plugin: plugin, provider: provider));
+        }
+      }
+    }
 
     return Scaffold(
       body: CustomScrollView(
@@ -21,11 +43,17 @@ class _ChannelsScreenState extends ConsumerState<ChannelsScreen> {
           SliverAppBar(
             floating: true,
             snap: true,
-            title: Text(
-              'TV',
-              style: theme.textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+            title: Row(
+              children: [
+                const Icon(Icons.live_tv, size: 28),
+                const SizedBox(width: 8),
+                Text(
+                  'TV en Vivo',
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
             ),
             actions: [
               IconButton(
@@ -35,287 +63,328 @@ class _ChannelsScreenState extends ConsumerState<ChannelsScreen> {
                 },
                 tooltip: l10n.search,
               ),
-              IconButton(
-                icon: const Icon(Icons.filter_list),
-                onPressed: () {
-                  // TODO: Implementar filtros de categoría
-                },
-                tooltip: 'Filtros',
-              ),
             ],
           ),
-          // Contenido principal
-          SliverPadding(
-            padding: const EdgeInsets.all(16.0),
-            sliver: SliverToBoxAdapter(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Sección de categorías
-                  _buildCategoriesSection(theme),
-                  const SizedBox(height: 24),
-                  // Sección de canales destacados
-                  _buildFeaturedChannels(theme, l10n),
-                  const SizedBox(height: 24),
-                  // Sección de canales por categoría
-                  _buildChannelsByCategory(theme, 'Deportes'),
-                  const SizedBox(height: 24),
-                  _buildChannelsByCategory(theme, 'Noticias'),
-                  const SizedBox(height: 24),
-                  _buildChannelsByCategory(theme, 'Entretenimiento'),
-                ],
+
+          // Check if CloudStream is enabled
+          if (!cloudStreamState.enabled)
+            SliverFillRemaining(
+              child: _buildCloudStreamDisabled(context, theme, l10n),
+            )
+          // Check if loading
+          else if (cloudStreamState.isLoading)
+            const SliverFillRemaining(
+              child: Center(child: AppLoadingIndicator()),
+            )
+          // Check if no Live providers installed
+          else if (liveProviders.isEmpty)
+            SliverFillRemaining(
+              child: _buildNoProviders(context, theme, l10n),
+            )
+          // Show Live providers
+          else
+            SliverPadding(
+              padding: const EdgeInsets.all(16.0),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                    final item = liveProviders[index];
+                    return _buildProviderCard(
+                      context,
+                      theme,
+                      item.plugin,
+                      item.provider,
+                    );
+                  },
+                  childCount: liveProviders.length,
+                ),
               ),
             ),
-          ),
         ],
       ),
     );
   }
 
-  Widget _buildCategoriesSection(ThemeData theme) {
-    final categories = [
-      {'icon': Icons.sports_soccer, 'name': 'Deportes', 'color': Colors.green},
-      {'icon': Icons.newspaper, 'name': 'Noticias', 'color': Colors.blue},
-      {'icon': Icons.movie, 'name': 'Películas', 'color': Colors.purple},
-      {'icon': Icons.tv, 'name': 'Series', 'color': Colors.orange},
-      {'icon': Icons.child_care, 'name': 'Kids', 'color': Colors.pink},
-      {'icon': Icons.music_note, 'name': 'Música', 'color': Colors.red},
-    ];
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Categorías',
-          style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        const SizedBox(height: 12),
-        SizedBox(
-          height: 100,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: categories.length,
-            itemBuilder: (context, index) {
-              final category = categories[index];
-              return Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: InkWell(
-                  onTap: () {
-                    // TODO: Filtrar por categoría
-                  },
-                  borderRadius: BorderRadius.circular(12),
-                  child: Container(
-                    width: 100,
-                    decoration: BoxDecoration(
-                      color: (category['color'] as Color).withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: (category['color'] as Color).withOpacity(0.5),
-                        width: 2,
-                      ),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          category['icon'] as IconData,
-                          size: 32,
-                          color: category['color'] as Color,
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          category['name'] as String,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildFeaturedChannels(ThemeData theme, AppLocalizations l10n) {
-    // Canales de ejemplo (esto se reemplazará con datos reales)
-    final featuredChannels = [
-      {'name': 'ESPN', 'logo': '🏀', 'viewers': '2.5K'},
-      {'name': 'CNN', 'logo': '📰', 'viewers': '1.8K'},
-      {'name': 'HBO', 'logo': '🎬', 'viewers': '3.2K'},
-      {'name': 'Discovery', 'logo': '🌍', 'viewers': '1.5K'},
-    ];
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Destacados',
-          style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        const SizedBox(height: 12),
-        SizedBox(
-          height: 200,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: featuredChannels.length,
-            itemBuilder: (context, index) {
-              final channel = featuredChannels[index];
-              return Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: InkWell(
-                  onTap: () {
-                    // TODO: Reproducir canal
-                  },
-                  borderRadius: BorderRadius.circular(12),
-                  child: Container(
-                    width: 160,
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        // Logo del canal (placeholder)
-                        Container(
-                          width: 80,
-                          height: 80,
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.primary.withOpacity(0.2),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Center(
-                            child: Text(
-                              channel['logo'] as String,
-                              style: const TextStyle(fontSize: 40),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          channel['name'] as String,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.visibility,
-                              size: 14,
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              channel['viewers'] as String,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildChannelsByCategory(ThemeData theme, String categoryName) {
-    // Canales de ejemplo por categoría
-    final channels = List.generate(
-      10,
-      (index) => {
-        'name': '$categoryName Channel ${index + 1}',
-        'logo': '📺',
-        'isLive': index % 2 == 0,
-      },
-    );
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  Widget _buildCloudStreamDisabled(BuildContext context, ThemeData theme, AppLocalizations l10n) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
+            Icon(
+              Icons.cloud_off,
+              size: 64,
+              color: theme.colorScheme.primary.withOpacity(0.5),
+            ),
+            const SizedBox(height: 16),
             Text(
-              categoryName,
+              'CloudStream Desactivado',
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
+              textAlign: TextAlign.center,
             ),
-            TextButton(
+            const SizedBox(height: 8),
+            Text(
+              'Activa CloudStream en Ajustes para ver canales IPTV',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            FilledButton.icon(
               onPressed: () {
-                // TODO: Ver todos
+                // Navigate to CloudStream settings
+                Navigator.of(context).pop();
+                // User needs to manually navigate to Settings > CloudStream
               },
-              child: const Text('Ver todos'),
+              icon: const Icon(Icons.settings),
+              label: const Text('Ir a Ajustes'),
             ),
           ],
         ),
-        const SizedBox(height: 12),
-        ListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: 3, // Mostrar solo 3 en la vista principal
-          itemBuilder: (context, index) {
-            final channel = channels[index];
-            return ListTile(
-              leading: Container(
+      ),
+    );
+  }
+
+  Widget _buildNoProviders(BuildContext context, ThemeData theme, AppLocalizations l10n) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.tv_off,
+              size: 64,
+              color: theme.colorScheme.primary.withOpacity(0.5),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'No hay canales IPTV',
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Instala extensiones de tipo Live/IPTV desde CloudStream para ver canales',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Repositorio recomendado:',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                fontWeight: FontWeight.bold,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 4),
+            SelectableText(
+              'https://raw.githubusercontent.com/DieGon7771/HalanStreaming/builds/repo.json',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.primary,
+                fontFamily: 'monospace',
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              onPressed: () {
+                // Navigate to CloudStream settings
+                Navigator.of(context).pop();
+                // User needs to manually navigate to Settings > CloudStream
+              },
+              icon: const Icon(Icons.extension),
+              label: const Text('Gestionar Extensiones'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProviderCard(
+    BuildContext context,
+    ThemeData theme,
+    CsInstalledPlugin plugin,
+    CsProviderInfo provider,
+  ) {
+    final cs = theme.colorScheme;
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          // TODO: Navigate to provider's channel list or home page
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Abriendo ${provider.name}...'),
+              duration: const Duration(seconds: 2),
+            ),
+          );
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Row(
+            children: [
+              // Provider icon
+              Container(
                 width: 56,
                 height: 56,
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(8),
+                  color: cs.primaryContainer.withOpacity(0.5),
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                child: Center(
-                  child: Text(
-                    channel['logo'] as String,
-                    style: const TextStyle(fontSize: 24),
-                  ),
+                child: plugin.info.iconUrl != null && plugin.info.iconUrl!.isNotEmpty
+                    ? ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.network(
+                          plugin.info.iconUrl!,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => Icon(
+                            Icons.live_tv,
+                            color: cs.primary,
+                            size: 28,
+                          ),
+                        ),
+                      )
+                    : Icon(
+                        Icons.live_tv,
+                        color: cs.primary,
+                        size: 28,
+                      ),
+              ),
+              const SizedBox(width: 16),
+              // Provider info
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      provider.name,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      plugin.info.name,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: cs.onSurfaceVariant,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [
+                        // Type badges
+                        for (final type in provider.types)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: cs.secondaryContainer.withOpacity(0.7),
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(
+                                color: cs.secondary.withOpacity(0.3),
+                              ),
+                            ),
+                            child: Text(
+                              type,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: cs.onSecondaryContainer,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        // Language badge
+                        if (provider.lang != null && provider.lang!.isNotEmpty)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: cs.tertiaryContainer.withOpacity(0.7),
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(
+                                color: cs.tertiary.withOpacity(0.3),
+                              ),
+                            ),
+                            child: Text(
+                              provider.lang!.toUpperCase(),
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: cs.onTertiaryContainer,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        // Main page badge
+                        if (provider.hasMainPage)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: cs.primaryContainer.withOpacity(0.7),
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(
+                                color: cs.primary.withOpacity(0.3),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.home,
+                                  size: 10,
+                                  color: cs.onPrimaryContainer,
+                                ),
+                                const SizedBox(width: 3),
+                                Text(
+                                  'Página principal',
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: cs.onPrimaryContainer,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-              title: Text(
-                channel['name'] as String,
-                style: theme.textTheme.titleMedium,
+              // Arrow icon
+              Icon(
+                Icons.chevron_right,
+                color: cs.onSurfaceVariant,
               ),
-              subtitle: Text(
-                (channel['isLive'] as bool) ? '🔴 En vivo' : 'Offline',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: (channel['isLive'] as bool)
-                      ? Colors.red
-                      : theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              trailing: IconButton(
-                icon: const Icon(Icons.play_circle_outline),
-                onPressed: () {
-                  // TODO: Reproducir canal
-                },
-              ),
-              onTap: () {
-                // TODO: Ver detalles del canal
-              },
-            );
-          },
+            ],
+          ),
         ),
-      ],
+      ),
     );
   }
 }
